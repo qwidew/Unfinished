@@ -1,6 +1,8 @@
 # AID Framework
 
-AID（LLM-Powered Automated Test Case Generation）论文复现
+AID论文复现
+
+本工作尚未完成，交接完成后会进行删库处理
 
 ---
 
