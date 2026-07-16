@@ -1,0 +1,506 @@
+{
+  "problem": "gcd",
+  "class_name": "GCD",
+  "status": "completed",
+  "five_metrics": {
+    "compile_success_rate": 1.0,
+    "pass_rate": 0.45,
+    "bug_trigger_rate": 0.45,
+    "bug_detection_rate": 1.0,
+    "line_coverage": 1.0,
+    "branch_coverage": 1.0,
+    "detail": {
+      "total_tests": 20,
+      "compile_total": 20,
+      "compile_passed": 20,
+      "pass_on_correct": 9,
+      "bug_detecting_inputs": 9,
+      "known_bugs": 1,
+      "detected_bugs": 1
+    }
+  },
+  "metrics": {
+    "total": 20,
+    "true_positives": 9,
+    "false_positives": 11,
+    "precision": 0.45,
+    "recall": 0.45,
+    "f1": 0.45,
+    "details": [
+      {
+        "input": [
+          45,
+          -98
+        ],
+        "predicted_oracle": "1",
+        "correct_oracle": "-1",
+        "put_output": null,
+        "is_tp": false
+      },
+      {
+        "input": [
+          -100,
+          75
+        ],
+        "predicted_oracle": "25",
+        "correct_oracle": "-25",
+        "put_output": null,
+        "is_tp": false
+      },
+      {
+        "input": [
+          -22,
+          -74
+        ],
+        "predicted_oracle": "2",
+        "correct_oracle": "-2",
+        "put_output": null,
+        "is_tp": false
+      },
+      {
+        "input": [
+          6,
+          90
+        ],
+        "predicted_oracle": "6",
+        "correct_oracle": "6",
+        "put_output": null,
+        "is_tp": true
+      },
+      {
+        "input": [
+          4,
+          -66
+        ],
+        "predicted_oracle": "2",
+        "correct_oracle": "-2",
+        "put_output": null,
+        "is_tp": false
+      },
+      {
+        "input": [
+          82,
+          -70
+        ],
+        "predicted_oracle": "2",
+        "correct_oracle": "2",
+        "put_output": null,
+        "is_tp": true
+      },
+      {
+        "input": [
+          -64,
+          9
+        ],
+        "predicted_oracle": "1",
+        "correct_oracle": "-1",
+        "put_output": null,
+        "is_tp": false
+      },
+      {
+        "input": [
+          88,
+          -100
+        ],
+        "predicted_oracle": "4",
+        "correct_oracle": "4",
+        "put_output": null,
+        "is_tp": true
+      },
+      {
+        "input": [
+          -44,
+          -8
+        ],
+        "predicted_oracle": "4",
+        "correct_oracle": "-4",
+        "put_output": null,
+        "is_tp": false
+      },
+      {
+        "input": [
+          -57,
+          88
+        ],
+        "predicted_oracle": "1",
+        "correct_oracle": "-1",
+        "put_output": null,
+        "is_tp": false
+      },
+      {
+        "input": [
+          -100,
+          -78
+        ],
+        "predicted_oracle": "2",
+        "correct_oracle": "-2",
+        "put_output": null,
+        "is_tp": false
+      },
+      {
+        "input": [
+          -95,
+          80
+        ],
+        "predicted_oracle": "5",
+        "correct_oracle": "5",
+        "put_output": null,
+        "is_tp": true
+      },
+      {
+        "input": [
+          -82,
+          -59
+        ],
+        "predicted_oracle": "1",
+        "correct_oracle": "-1",
+        "put_output": null,
+        "is_tp": false
+      },
+      {
+        "input": [
+          52,
+          23
+        ],
+        "predicted_oracle": "1",
+        "correct_oracle": "1",
+        "put_output": null,
+        "is_tp": true
+      },
+      {
+        "input": [
+          -79,
+          -56
+        ],
+        "predicted_oracle": "1",
+        "correct_oracle": "-1",
+        "put_output": null,
+        "is_tp": false
+      },
+      {
+        "input": [
+          -4,
+          -8
+        ],
+        "predicted_oracle": "4",
+        "correct_oracle": "-4",
+        "put_output": null,
+        "is_tp": false
+      },
+      {
+        "input": [
+          40,
+          -96
+        ],
+        "predicted_oracle": "8",
+        "correct_oracle": "8",
+        "put_output": null,
+        "is_tp": true
+      },
+      {
+        "input": [
+          81,
+          69
+        ],
+        "predicted_oracle": "3",
+        "correct_oracle": "3",
+        "put_output": null,
+        "is_tp": true
+      },
+      {
+        "input": [
+          54,
+          92
+        ],
+        "predicted_oracle": "2",
+        "correct_oracle": "2",
+        "put_output": null,
+        "is_tp": true
+      },
+      {
+        "input": [
+          21,
+          40
+        ],
+        "predicted_oracle": "1",
+        "correct_oracle": "1",
+        "put_output": null,
+        "is_tp": true
+      }
+    ]
+  },
+  "n_passed_variants": 4,
+  "n_all_variants": 4,
+  "n_inputs": 20,
+  "n_test_cases": 20,
+  "passed_variants": [
+    "package java_programs;\nimport java.util.*;\n\n/*\n * To change this template, choose Tools | Templates\n * and open the template in the editor.\n */\n\n/**\n *\n * @author derricklin\n */\npublic class GCD {\n\n    public static int gcd(int a, int b) {\n        if (b == 0) {\n            return Math.abs(a);\n        } else {\n            return gcd(b, a % b);\n        }\n    }\n}",
+    "package java_programs;\nimport java.util.*;\n\n/*\n * To change this template, choose Tools | Templates\n * and open the template in the editor.\n */\n\n/**\n *\n * @author derricklin\n */\npublic class GCD {\n\n    public static int gcd(int a, int b) {\n        a = Math.abs(a);\n        b = Math.abs(b);\n        if (b == 0) {\n            return a;\n        } else {\n            return gcd(b, a % b);\n        }\n    }\n}",
+    "package java_programs;\n\nimport java.util.*;\n\n/*\n * To change this template, choose Tools | Templates\n * and open the template in the editor.\n */\n\n/**\n *\n * @author derricklin\n */\npublic class GCD {\n\n    public static int gcd(int a, int b) {\n        if (b == 0) {\n            return a;\n        } else {\n            return gcd(b, a % b);\n        }\n    }\n}",
+    "package java_programs;\nimport java.util.*;\n\n/*\n * To change this template, choose Tools | Templates\n * and open the template in the editor.\n */\n\n/**\n *\n * @author derricklin\n */\npublic class GCD {\n\n    public static int gcd(int a, int b) {\n        // Ensure non-negative result by taking absolute values\n        a = Math.abs(a);\n        b = Math.abs(b);\n        if (b == 0) {\n            return a;\n        } else {\n            // Correct Euclidean algorithm: gcd(a, b) = gcd(b, a % b)\n            return gcd(b, a % b);\n        }\n    }\n}"
+  ],
+  "test_cases": [
+    [
+      [
+        45,
+        -98
+      ],
+      "1"
+    ],
+    [
+      [
+        -100,
+        75
+      ],
+      "25"
+    ],
+    [
+      [
+        -22,
+        -74
+      ],
+      "2"
+    ],
+    [
+      [
+        6,
+        90
+      ],
+      "6"
+    ],
+    [
+      [
+        4,
+        -66
+      ],
+      "2"
+    ],
+    [
+      [
+        82,
+        -70
+      ],
+      "2"
+    ],
+    [
+      [
+        -64,
+        9
+      ],
+      "1"
+    ],
+    [
+      [
+        88,
+        -100
+      ],
+      "4"
+    ],
+    [
+      [
+        -44,
+        -8
+      ],
+      "4"
+    ],
+    [
+      [
+        -57,
+        88
+      ],
+      "1"
+    ],
+    [
+      [
+        -100,
+        -78
+      ],
+      "2"
+    ],
+    [
+      [
+        -95,
+        80
+      ],
+      "5"
+    ],
+    [
+      [
+        -82,
+        -59
+      ],
+      "1"
+    ],
+    [
+      [
+        52,
+        23
+      ],
+      "1"
+    ],
+    [
+      [
+        -79,
+        -56
+      ],
+      "1"
+    ],
+    [
+      [
+        -4,
+        -8
+      ],
+      "4"
+    ],
+    [
+      [
+        40,
+        -96
+      ],
+      "8"
+    ],
+    [
+      [
+        81,
+        69
+      ],
+      "3"
+    ],
+    [
+      [
+        54,
+        92
+      ],
+      "2"
+    ],
+    [
+      [
+        21,
+        40
+      ],
+      "1"
+    ]
+  ],
+  "diffs": [
+    [
+      "1",
+      "1",
+      "-1",
+      "1"
+    ],
+    [
+      "25",
+      "25",
+      "-25",
+      "25"
+    ],
+    [
+      "2",
+      "2",
+      "-2",
+      "2"
+    ],
+    [
+      "6",
+      "6",
+      "6",
+      "6"
+    ],
+    [
+      "2",
+      "2",
+      "-2",
+      "2"
+    ],
+    [
+      "2",
+      "2",
+      "2",
+      "2"
+    ],
+    [
+      "1",
+      "1",
+      "-1",
+      "1"
+    ],
+    [
+      "4",
+      "4",
+      "4",
+      "4"
+    ],
+    [
+      "4",
+      "4",
+      "-4",
+      "4"
+    ],
+    [
+      "1",
+      "1",
+      "-1",
+      "1"
+    ],
+    [
+      "2",
+      "2",
+      "-2",
+      "2"
+    ],
+    [
+      "5",
+      "5",
+      "5",
+      "5"
+    ],
+    [
+      "1",
+      "1",
+      "-1",
+      "1"
+    ],
+    [
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    [
+      "1",
+      "1",
+      "-1",
+      "1"
+    ],
+    [
+      "4",
+      "4",
+      "-4",
+      "4"
+    ],
+    [
+      "8",
+      "8",
+      "8",
+      "8"
+    ],
+    [
+      "3",
+      "3",
+      "3",
+      "3"
+    ],
+    [
+      "2",
+      "2",
+      "2",
+      "2"
+    ],
+    [
+      "1",
+      "1",
+      "1",
+      "1"
+    ]
+  ]
+}

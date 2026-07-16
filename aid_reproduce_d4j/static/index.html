@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AID-D4J Console</title>
+<style>
+:root{--bg:#1a1a2e;--surface:#16213e;--primary:#e94560;--accent:#0f3460;--text:#eee;--text2:#aaa;--dim:#555;--green:#4ecca3;--orange:#f0a500}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:14px/1.5 monospace;background:var(--bg);color:var(--text);display:flex;flex-direction:column;height:100vh}
+header{background:var(--surface);padding:12px 20px;display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--primary)}
+header h1{font-size:18px}header h1 span{color:var(--primary)}
+.ver{color:var(--dim);font-size:12px}
+.layout{display:flex;flex:1;overflow:hidden}
+.sidebar{width:300px;min-width:300px;background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.label{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+select,input{background:#1a1a2e;color:var(--text);border:1px solid #333;padding:6px 8px;border-radius:4px;font:inherit;width:100%}
+.btn{padding:8px 16px;border:none;border-radius:4px;cursor:pointer;font:inherit}
+.btn-primary{background:var(--primary);color:#fff}
+.btn:disabled{opacity:0.5;cursor:not-allowed}
+.tabs{display:flex;border-bottom:1px solid #333}
+.tab{padding:8px 16px;cursor:pointer;color:var(--dim);border-bottom:2px solid transparent}
+.tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+.panel{display:none;flex:1;overflow:auto;padding:12px}
+.panel.active{display:block}
+#log-area{white-space:pre-wrap;font-size:12px;line-height:1.6}
+#log-area .ok{color:var(--green)}#log-area .err{color:var(--primary)}
+#log-area .warn{color:var(--orange)}#log-area .em{color:var(--accent)}
+.metrics{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.metric{background:var(--surface);padding:12px;border-radius:6px;text-align:center;min-width:100px;flex:1}
+.metric .val{font-size:24px;font-weight:bold}
+.metric .lbl{font-size:11px;color:var(--text2);margin-top:4px}
+.runs-list{max-height:300px;overflow-y:auto;font-size:12px}
+.run{padding:6px 8px;cursor:pointer;border-radius:4px;display:flex;gap:8px;align-items:center}
+.run:hover{background:#1a1a2e}
+.run .rid{color:var(--accent);min-width:80px}
+.run .prob{flex:1;overflow:hidden;text-overflow:ellipsis}
+.run .st{font-size:11px;padding:1px 6px;border-radius:3px}
+.run .st.running{background:#2d4a2d;color:var(--green)}
+.run .st.completed{background:#1a3a1a;color:var(--green)}
+.run .st.error{background:#3a1a1a;color:var(--primary)}
+.dim{color:var(--dim);font-style:italic}
+</style>
+</head>
+<body>
+<header><h1><span>AID</span>-D4J Console</h1><span class="ver">442 bugs</span></header>
+<div class="layout">
+<aside class="sidebar">
+<div class="label">BUG</div>
+<select id="bug-select"><option value="">— 加载中 —</option></select>
+<div class="label" style="margin-top:8px">PARAM</div>
+<div style="display:flex;gap:8px">
+<div><div class="field-label" style="font-size:11px;color:var(--text2)">变体数</div><input type="number" id="input-k" value="4" min="2" max="10"></div>
+<div><div class="field-label" style="font-size:11px;color:var(--text2)">输入数</div><input type="number" id="input-n" value="20" min="5" max="500"></div>
+</div>
+<button class="btn btn-primary" id="btn-run" onclick="run()" style="margin-top:4px">▶ 运行</button>
+<div class="label" style="margin-top:12px">HISTORY</div>
+<div id="runs-list" class="runs-list"><div class="dim">暂无</div></div>
+</aside>
+<main class="main">
+<nav class="tabs"><span class="tab active" onclick="switchTab(this,'tab-log')">📋 日志</span><span class="tab" onclick="switchTab(this,'tab-metrics')">📊 指标</span></nav>
+<div id="tab-log" class="panel active"><div id="log-area"><span class="dim">选择 bug 并点击运行</span></div></div>
+<div id="tab-metrics" class="panel"><div id="metrics-area" class="metrics"></div></div>
+</main>
+</div>
+<script>
+let cur=null;
+window.onload=async()=>{await loadBugs();poll()}
+async function loadBugs(){let r=await fetch('/api/problems'),d=await r.json()
+document.getElementById('bug-select').innerHTML='<option value="">— 选择 bug —</option>'+d.map(p=>'<option value="'+p+'">'+p+'</option>').join('')}
+function switchTab(el,id){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+window.run=async function(){let bug=document.getElementById('bug-select').value;if(!bug)return
+let k=document.getElementById('input-k').value,n=document.getElementById('input-n').value
+let btn=document.getElementById('btn-run');btn.disabled=true;btn.textContent='⏳'
+document.getElementById('log-area').innerHTML='<span class="em">🚀 启动...</span>'
+try{let r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bug,k:parseInt(k),inputs:parseInt(n)})})
+let d=await r.json();cur=d.run_id;switchTab(document.querySelector('.tab'),'tab-log')}catch(e){}
+btn.disabled=false;btn.textContent='▶ 运行'}
+function poll(){setInterval(async()=>{try{let r=await fetch('/api/runs'),runs=await r.json()
+document.getElementById('runs-list').innerHTML=runs.map(run=>'<div class="run" onclick="select(\''+run.run_id+'\')"><span class="rid">'+run.run_id+'</span><span class="prob">'+run.problem+'</span><span class="st '+run.status+'">'+(run.status||'?')+'</span></div>').join('')||'<div class="dim">暂无</div>'
+if(!cur)return;let rr=await fetch('/api/runs/'+cur),run=await rr.json()
+if(run.log)render(run.log);if(run.result&&run.result.five_metrics)renderMetrics(run)}catch(_){}},1500)}
+function render(log){let el=document.getElementById('log-area')
+el.innerHTML=log.map(l=>{let c=l.startsWith('✅')?'ok':l.startsWith('❌')?'err':l.startsWith('⚠')?'warn':'';return c?'<span class="'+c+'">'+esc(l)+'</span>':esc(l)}).join('\n')+'\n<span class="dim">──</span>';el.scrollTop=el.scrollHeight}
+function renderMetrics(run){let f5=run.result.five_metrics;if(!f5)return
+document.getElementById('metrics-area').innerHTML='<div class="metric"><div class="val" style="color:var(--accent)">'+pct(f5.compile_success_rate)+'</div><div class="lbl">编译</div></div>'+
+'<div class="metric"><div class="val" style="color:var(--green)">'+pct(f5.pass_rate)+'</div><div class="lbl">通过</div></div>'+
+'<div class="metric"><div class="val" style="color:var(--orange)">'+pct(f5.bug_detection_rate)+'</div><div class="lbl">缺陷检测</div></div>'+
+'<div class="metric"><div class="val">'+pct(f5.line_coverage)+'</div><div class="lbl">语句覆盖率</div></div>'+
+'<div class="metric"><div class="val">'+pct(f5.condition_coverage)+'</div><div class="lbl">条件覆盖率</div></div>'}
+window.select=async function(id){cur=id;let rr=await fetch('/api/runs/'+id),run=await rr.json();if(run.log)render(run.log);if(run.result?.five_metrics)renderMetrics(run)}
+function pct(v){return(v*100).toFixed(1)+'%'}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+</script>
+</body>
+</html>
